@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Full-Stack Developer — Mini Programs, Cross-Platform Apps & Web Systems. 10+ years, hundreds of mini programs shipped.">
+<title>Full-Stack Developer — Mini Programs, Cross-Platform Apps &amp; Web Systems</title>
+<style>
+  :root{
+    --bg:#0a0e14; --bg-2:#0f1520; --panel:#111826; --panel-2:#151f30;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --text:#eef2f7; --muted:#9aa8bb; --muted-2:#6f8095;
+    --accent:#2dd4bf; --accent-2:#38bdf8; --accent-soft:rgba(45,212,191,.12);
+    --amber:#fbbf24; --radius:16px; --radius-sm:10px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --shadow:0 18px 44px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  ::selection{background:var(--accent);color:#06251f}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:16px;top:16px;width:auto;height:auto;background:var(--accent);color:#06251f;padding:10px 16px;border-radius:8px;z-index:100;font-weight:700}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s ease,border-color .25s ease;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(10,14,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+  .nav{max-width:1120px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:1.02rem}
+  .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#06251f;flex:none}
+  .brand small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .nav-links{display:flex;gap:6px;list-style:none}
+  .nav-links a{display:block;padding:9px 13px;border-radius:9px;color:var(--muted);font-size:.94rem;font-weight:600;transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .nav-links a.active{color:var(--text);background:var(--accent-soft)}
+  .nav-cta{padding:10px 18px !important;background:var(--accent) !important;color:#06251f !important}
+  .nav-cta:hover{background:#5eead4 !important}
+  .menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:9px;color:var(--text);width:42px;height:42px;cursor:pointer;place-items:center}
+  .menu-btn svg{width:20px;height:20px}
+
+  main{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:96px 0 12px;scroll-margin-top:84px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.03em}
+  h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin-bottom:12px}
+  .section-lead{color:var(--muted);max-width:640px;font-size:1.06rem}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:168px 0 64px;position:relative}
+  .hero::before{content:"";position:absolute;inset:-120px -200px auto auto;width:560px;height:560px;background:radial-gradient(circle,rgba(45,212,191,.16),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:auto auto -140px -180px;width:520px;height:520px;background:radial-gradient(circle,rgba(56,189,248,.12),transparent 65%);pointer-events:none}
+  .hero-inner{position:relative;z-index:1}
+  .availability{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.03);padding:7px 14px 7px 11px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);margin-bottom:26px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.18)}50%{box-shadow:0 0 0 7px rgba(52,211,153,.05)}}
+  h1{font-size:clamp(2.55rem,6.2vw,4.35rem);font-weight:800;max-width:16ch}
+  h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-size:clamp(1.2rem,2.6vw,1.5rem);color:var(--text);font-weight:600;margin-top:18px;letter-spacing:-.01em}
+  .hero-sub{color:var(--muted);font-size:1.07rem;max-width:620px;margin-top:12px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:.98rem;border:1px solid transparent;transition:transform .15s ease,background .2s,border-color .2s;cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#06251f}
+  .btn-primary:hover{background:#5eead4}
+  .btn-ghost{border-color:var(--line-strong);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+  .stat{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);border-radius:var(--radius);padding:22px 20px}
+  .stat b{display:block;font-size:1.85rem;letter-spacing:-.03em}
+  .stat b span{color:var(--accent)}
+  .stat p{color:var(--muted);font-size:.9rem;margin-top:3px;line-height:1.45}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;margin-top:36px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .about-card p{color:var(--muted);margin-top:14px}
+  .about-card p strong{color:var(--text);font-weight:700}
+  .about-card p:first-of-type{margin-top:0}
+  .about-card .lead{color:var(--text);font-size:1.12rem;font-weight:600}
+  .checklist{list-style:none;margin-top:22px;display:grid;gap:12px}
+  .checklist li{display:flex;gap:11px;color:var(--muted);font-size:.97rem}
+  .checklist li b{color:var(--text);font-weight:650}
+  .checklist svg{width:19px;height:19px;flex:none;color:var(--accent);margin-top:3px}
+  .how-card{background:linear-gradient(160deg,#14202f,#101826);border:1px solid var(--line)}
+  .how-card h3{font-size:1.15rem;margin-bottom:18px}
+  .how-steps{list-style:none;counter-reset:step;display:grid;gap:0}
+  .how-steps li{counter-increment:step;display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line);color:var(--muted);font-size:.95rem}
+  .how-steps li:last-child{border-bottom:0;padding-bottom:2px}
+  .how-steps li::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:.82rem;font-weight:700;color:var(--accent);padding-top:2px;flex:none}
+  .how-steps b{color:var(--text)}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .skill-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:rgba(45,212,191,.45);transform:translateY(-3px)}
+  .skill-icon{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+  .skill-icon svg{width:23px;height:23px}
+  .skill-card h3{font-size:1.08rem;margin-bottom:10px}
+  .skill-card ul{list-style:none;display:grid;gap:7px}
+  .skill-card li{color:var(--muted);font-size:.93rem;padding-left:14px;position:relative}
+  .skill-card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent-2)}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+  .project{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
+  .project:hover{border-color:rgba(45,212,191,.45);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .project.featured{grid-column:1 / -1;background:linear-gradient(135deg,#13202e,#111826 55%)}
+  .project-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .project-icon{width:48px;height:48px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+  .project-icon svg{width:24px;height:24px}
+  .flag{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .project h3{font-size:1.32rem;margin:18px 0 6px}
+  .project.featured h3{font-size:1.55rem}
+  .project .kind{color:var(--accent);font-weight:700;font-size:.92rem}
+  .project p{color:var(--muted);margin-top:10px;font-size:.97rem}
+  .project p strong{color:var(--text);font-weight:650}
+  .project ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+  .project li{display:flex;gap:10px;color:var(--muted);font-size:.94rem}
+  .project li::before{content:"—";color:var(--accent);flex:none}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:22px}
+  .tag{font-family:var(--mono);font-size:.78rem;color:#c7d2e0;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .project.featured .tags{margin-top:24px}
+
+  /* ---------- Services ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+  .service{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transition:border-color .2s,transform .2s}
+  .service:hover{border-color:rgba(56,189,248,.45);transform:translateY(-3px)}
+  .service .num{font-family:var(--mono);font-size:.8rem;color:var(--muted-2);letter-spacing:.12em}
+  .service h3{font-size:1.12rem;margin:12px 0 8px}
+  .service p{color:var(--muted);font-size:.94rem}
+  .service .icon{color:var(--accent-2);margin-bottom:14px}
+  .service .icon svg{width:26px;height:26px}
+
+  /* ---------- Contact / Rates ---------- */
+  .contact{margin-top:96px}
+  .contact-panel{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f2a26,#111826 58%);border:1px solid rgba(45,212,191,.28);border-radius:20px;padding:clamp(30px,5vw,52px)}
+  .contact-panel::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;background:radial-gradient(circle,rgba(45,212,191,.22),transparent 65%);pointer-events:none}
+  .contact-panel h2{position:relative}
+  .contact-panel .section-lead{position:relative}
+  .rates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0;position:relative}
+  .rate{background:rgba(10,14,20,.55);border:1px solid var(--line-strong);border-radius:14px;padding:22px}
+  .rate small{display:block;color:var(--muted);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .rate b{display:block;font-size:1.7rem;letter-spacing:-.03em;margin:8px 0 4px}
+  .rate b span{font-size:1rem;color:var(--muted);font-weight:600}
+  .rate p{color:var(--muted);font-size:.9rem}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+  .contact-note{margin-top:18px;color:var(--muted);font-size:.92rem;position:relative}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:96px;border-top:1px solid var(--line)}
+  .footer-inner{max-width:1120px;margin:0 auto;padding:30px 24px 44px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
+  .footer-note{width:100%;text-align:center;color:var(--muted-2);font-size:.84rem;border-top:1px dashed var(--line);padding-top:18px;margin-top:6px}
+  .to-top{color:var(--muted);font-weight:700;display:inline-flex;gap:7px;align-items:center}
+  .to-top:hover{color:var(--accent)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    .skills-grid{grid-template-columns:repeat(2,1fr)}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .rates{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    section{padding-top:72px}
+    .hero{padding-top:128px}
+    .nav-links{position:fixed;inset:68px 16px auto 16px;background:#0f1520;border:1px solid var(--line-strong);border-radius:14px;padding:12px;display:none;flex-direction:column;box-shadow:var(--shadow)}
+    .nav-links.open{display:flex}
+    .nav-links .nav-cta{text-align:center}
+    .menu-btn{display:grid}
+    .projects-grid{grid-template-columns:1fr}
+    .skills-grid,.services-grid{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .stat{padding:18px 16px}
+    .stat b{font-size:1.5rem}
+    .card,.project{padding:24px 20px}
+    .footer-inner{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="siteHeader">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </span>
+      <span>Full-Stack Dev<small>Mini Programs · Desktop · Web</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a class="nav-cta" href="#contact">Hire Me</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-heading">
+    <div class="hero-inner">
+      <p class="availability"><span class="dot" aria-hidden="true"></span> Available for new projects</p>
+      <h1 id="hero-heading">Full-Stack Developer — Mini Programs, Cross-Platform Apps &amp; <span class="grad">Web Systems</span></h1>
+      <p class="tagline">I build complete products — not just pages.</p>
+      <p class="hero-sub">10+ years shipping end-to-end products: mini programs, desktop clients, IoT applications, and company business systems — from requirements and design, through code and deployment, to handover documentation.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          View featured projects
+        </a>
+        <a class="btn btn-ghost" href="#contact">Get a quote</a>
+      </div>
+      <div class="hero-stats" aria-label="Experience highlights">
+        <div class="stat"><b>10<span>+</span></b><p>Years of full-stack experience</p></div>
+        <div class="stat"><b>Hundreds</b><p>Mini programs shipped, end-to-end</p></div>
+        <div class="stat"><b>3<span>×</span></b><p>Runtimes, one shared TypeScript sync core</p></div>
+        <div class="stat"><b>4</b><p>Platform areas: web, desktop, mobile &amp; automation</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-heading">
+    <p class="eyebrow reveal">About</p>
+    <h2 class="reveal" id="about-heading">One developer, the whole product</h2>
+    <p class="section-lead reveal">If it has a front-end, a back-end, and a business behind it, I can take it from zero to launch.</p>
+    <div class="about-grid">
+      <article class="card about-card reveal">
+        <p class="lead">With over a decade of experience, I&rsquo;ve shipped hundreds of mini programs — e-commerce, O2O, B2B, and B2B2C — plus IoT applications, company business systems, hybrid apps, and desktop clients.</p>
+        <p>That breadth matters when a product needs more than a screen: accounts, payments, admin tools, device integration, and the APIs that hold it all together. I handle the full chain — requirements, design, front-end, back-end, deployment, and documentation — so nothing falls between specialists.</p>
+        <p>Milestone-based delivery with clear communication, and every build documented so you or your team can maintain it.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><b>Mini programs</b> — stores, O2O local services, B2B and B2B2C platforms, custom business logic, payment integration</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><b>Desktop &amp; web systems</b> — one codebase for macOS, Windows, and Linux; dashboards, internal tools, REST APIs, databases</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><b>IoT &amp; automation</b> — device integration, real-time control and monitoring, web/mobile scripts, crawlers and data pipelines</span></li>
+        </ul>
+      </article>
+      <aside class="card how-card reveal" aria-label="How I work">
+        <h3>How I work</h3>
+        <ol class="how-steps">
+          <li><span><b>Requirements</b> — scope, milestones, and a clear price before code starts.</span></li>
+          <li><span><b>Design &amp; build</b> — front-end and back-end from a single codebase where it counts.</span></li>
+          <li><span><b>Deploy</b> — shipped, tested, and handed over with documentation.</span></li>
+          <li><span><b>Support</b> — documented builds your team can maintain without me.</span></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <p class="eyebrow reveal">Skills</p>
+    <h2 class="reveal" id="skills-heading">Grouped by what I ship</h2>
+    <p class="section-lead reveal">Five areas, one stack — chosen for the job, not for the résumé.</p>
+    <div class="skills-grid">
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Web</h3>
+        <ul><li>TypeScript / JavaScript</li><li>Node.js</li><li>REST APIs</li><li>Databases</li></ul>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <h3>Backend</h3>
+        <ul><li>PHP</li><li>Java</li><li>Go</li><li>Node.js</li><li>REST APIs</li><li>Databases</li></ul>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Desktop</h3>
+        <ul><li>Electron</li><li>Tauri 2</li><li>Rust</li></ul>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Mobile</h3>
+        <ul><li>uni-app</li><li>WeChat mini programs</li><li>Hybrid apps</li></ul>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Automation</h3>
+        <ul><li>Web / mobile scripts</li><li>Crawlers</li><li>Data pipelines</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projects-heading">
+    <p class="eyebrow reveal">Featured projects</p>
+    <h2 class="reveal" id="projects-heading">Work that shipped</h2>
+    <p class="section-lead reveal">Selected highlights — from a cross-platform sync system to hundreds of production mini programs.</p>
+
+    <div class="projects-grid">
+      <article class="project featured reveal">
+        <div class="project-top">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+          <span class="flag">Flagship</span>
+        </div>
+        <h3>QuickFrameSync</h3>
+        <p class="kind">Cross-Platform File Sync Center</p>
+        <p>One TypeScript sync core, three runtimes: a <strong>Tauri 2 desktop app</strong> (macOS / Windows / Linux), a <strong>Node 24 server</strong>, and a <strong>browser client</strong> — all sharing the same REST/SSE interface, so behavior is identical everywhere. Built from scratch with a single shared sync engine.</p>
+        <ul>
+          <li>Full account system: phone-code and password login, session &amp; device limits, membership tiers, invite and redemption codes, admin APIs</li>
+          <li>Account-scoped data isolation, single-directory deployment (self-hosted, Baota, or Docker)</li>
+        </ul>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Tauri 2</span><span class="tag">Node.js</span><span class="tag">REST / SSE</span></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        </div>
+        <h3>uni-app Mini Program Host SDK</h3>
+        <p class="kind">Host SDK &amp; delivery package</p>
+        <p>A delivery package that lets a uni-app host app install and run another uni-app project as a mini program (<strong>.wgt package</strong>), including capsule-click forwarding.</p>
+        <ul>
+          <li>Mini-program-side code, host-side plugin, and step-by-step integration docs from zero</li>
+          <li>Designed for businesses that want to ship multiple mini programs from one host app</li>
+        </ul>
+        <div class="tags"><span class="tag">uni-app</span><span class="tag">uni-app x</span><span class="tag">.wgt packaging</span></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        </div>
+        <h3>Electron Mini Host</h3>
+        <p class="kind">Desktop host application</p>
+        <p>A desktop host application with a complete SDK and integration guides — beginner, usage, development, and troubleshooting — for embedding and extending third-party modules in a desktop shell.</p>
+        <div class="tags"><span class="tag">Electron</span><span class="tag">Node.js</span><span class="tag">SDK / plugin architecture</span></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        </div>
+        <h3>Research Management System</h3>
+        <p class="kind">Company business system</p>
+        <p>A company business system covering research workflows and administration — roles, workflows, and reporting for an internal team.</p>
+        <div class="tags"><span class="tag">Full-stack web application</span></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        </div>
+        <h3>Hundreds of Mini Programs Shipped</h3>
+        <p class="kind">E-commerce · O2O · B2B · B2B2C</p>
+        <p>E-commerce stores, O2O local services, B2B and B2B2C platforms — end-to-end: product design, front-end, back-end, payment integration, and launch. I can build your mini program the same way: <strong>from idea to a live, paying store.</strong></p>
+        <div class="tags"><span class="tag">Mini Programs</span><span class="tag">Payments</span><span class="tag">End-to-end</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-heading">
+    <p class="eyebrow reveal">Services</p>
+    <h2 class="reveal" id="services-heading">What I can build for you</h2>
+    <p class="section-lead reveal">Five service areas, one accountable developer from first sketch to launch.</p>
+    <div class="services-grid">
+      <article class="service reveal">
+        <span class="num">01</span>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Mini Program Development</h3>
+        <p>Store, O2O, B2B, B2B2C, and custom business logic — built end-to-end and launched.</p>
+      </article>
+      <article class="service reveal">
+        <span class="num">02</span>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Cross-Platform Desktop Apps</h3>
+        <p>Electron / Tauri / Rust — one codebase for macOS, Windows, and Linux.</p>
+      </article>
+      <article class="service reveal">
+        <span class="num">03</span>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+        <h3>Web &amp; Business Systems</h3>
+        <p>Dashboards, internal tools, APIs, and databases — from first screen to deployment.</p>
+      </article>
+      <article class="service reveal">
+        <span class="num">04</span>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
+        <h3>IoT Applications</h3>
+        <p>Device integration, real-time control, and monitoring.</p>
+      </article>
+      <article class="service reveal">
+        <span class="num">05</span>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Automation &amp; Scraping</h3>
+        <p>Web / mobile scripts, crawlers, and data pipelines that run without babysitting.</p>
+      </article>
+      <article class="service reveal" style="background:linear-gradient(135deg,#122019,#111826);border-color:rgba(45,212,191,.3)">
+        <span class="num">End-to-end</span>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></div>
+        <h3>Requirements → Launch</h3>
+        <p>Design, code, deploy, and handover documentation — milestone-based, no surprises.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-panel reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-heading">Have a product idea?<br>Let&rsquo;s build it.</h2>
+      <p class="section-lead">A product idea, a legacy system to rebuild, or a workflow to automate — tell me what you&rsquo;re working on and I&rsquo;ll reply with a clear scope and price.</p>
+      <div class="rates">
+        <div class="rate"><small>Mini program</small><b>From $500<span>+</span></b><p>Project-based pricing</p></div>
+        <div class="rate"><small>Desktop app</small><b>From $1,000<span>+</span></b><p>Electron / Tauri</p></div>
+        <div class="rate"><small>Hourly</small><b>$25–40<span>/hr</span></b><p>To start, raised after reviews</p></div>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://www.upwork.com" target="_blank" rel="noopener noreferrer">
+          Message me on Upwork
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#projects">Revisit the projects</a>
+      </div>
+      <p class="contact-note">First message? Keep it short: what you want to build, your timeline, and your budget range. I&rsquo;ll come back with next steps.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© <span id="year">2026</span> · Full-Stack Developer — Mini Programs, Cross-Platform Apps &amp; Web Systems</span>
+    <a class="to-top" href="#top">Back to top
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    </a>
+    <p class="footer-note">Portfolio demo — replace with your real project screenshots and links before publishing.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY>10); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var menuBtn=document.getElementById('menuBtn');
+  var navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open=navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.closest('a')){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  });
+
+  var year=document.getElementById('year');
+  if(year){ year.textContent=new Date().getFullYear(); }
+
+  var revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    },{threshold:0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var sections=['about','skills','projects','services','contact'];
+  var links={};
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    var id=a.getAttribute('href');
+    if(id && id.charAt(0)==='#'){ links[id.slice(1)]=a; }
+  });
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); });
+          var link=links[entry.target.id];
+          if(link){ link.classList.add('active'); }
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){ spy.observe(el); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
